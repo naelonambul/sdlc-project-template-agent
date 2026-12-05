@@ -5,11 +5,36 @@
     {
       "id": "control-plane",
       "group": "core",
-      "argv": ["python3", "scripts/tests/run.py"],
+      "argv": [
+        "python3",
+        "scripts/tests/run.py"
+      ],
       "cwd": ".",
       "timeout_seconds": 600,
-      "paths": ["scripts/**", "checks.json", "changes/**", ".github/**", ".claude/**", ".agents/**", "AGENTS.md", "intent.md", "spec.md", ".gitattributes"],
-      "requires": ["python3", "git"]
+      "paths": [
+        "**"
+      ],
+      "requires": [
+        "python3",
+        "git"
+      ]
+    },
+    {
+      "id": "text-policy",
+      "group": "core",
+      "argv": [
+        "python3",
+        "scripts/policy.py"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 60,
+      "paths": [
+        "**"
+      ],
+      "requires": [
+        "python3",
+        "git"
+      ]
     }
   ]
 }

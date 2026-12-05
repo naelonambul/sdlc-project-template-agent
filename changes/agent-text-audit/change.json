@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "id": "agent-text-audit",
+  "kind": "repository",
+  "title": "Unify executable agent policy, shell-write protection and blinded evaluation",
+  "base": {
+    "ref": "main",
+    "commit": "f40b5e90172501f9d61f145ed43eda20b1a3a66e"
+  },
+  "baseline": {},
+  "write_scope": [
+    "AGENTS.md",
+    "REVIEW.md",
+    "README.md",
+    ".agents/**",
+    ".github/**",
+    "scripts/**",
+    "changes/README.md",
+    "changes/_template/**",
+    "docs/**",
+    "checks.json",
+    ".gitignore",
+    ".gitattributes",
+    ".pro-review-manifest.md"
+  ],
+  "approvals": [
+    {
+      "artifact": "plan.md",
+      "sha256": "sha256:64790248ae8a3a8eed3fe250ad7ae063a0bbd9d0633c9cca3e5a7e45827381ff",
+      "by": "naelonambul",
+      "at": "2026-12-05T07:29:21Z",
+      "write_scope_sha256": "sha256:f4319299c9f566509bb9b1d65f984d78beb13e46e775df5cf5d2ddb9ddd90e99",
+      "note": "\uc2b9\uc778"
+    }
+  ]
+}
