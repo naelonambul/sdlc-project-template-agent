@@ -1,10 +1,7 @@
-# Repository gate. No path filters: every job always runs to a terminal result,
-# and routing / not-applicable decisions happen inside scripts/repo.py.
 name: repository
 
 on:
   pull_request:
-    # `edited` re-runs routing when the PR body's Change-ID changes.
     types: [opened, reopened, synchronize, edited, ready_for_review]
   push:
     branches: [main]
@@ -13,42 +10,50 @@ permissions:
   contents: read
 
 concurrency:
-  # One live run per PR; a superseded (cancelled) run never qualifies.
-  # Pushes to main are grouped per commit so every merged tree gets a full run.
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
 env:
-  # PR: judged against the PR base, identified by the PR body's Change-ID.
-  # main: no active change. Branch-name inference is off in CI.
   REPO_ARGS: >-
     --ci --branch=
     ${{ github.event_name == 'pull_request' && format('--pr-body /tmp/pr-body.md --base {0} --head HEAD', github.event.pull_request.base.sha) || '' }}
 
 jobs:
-  # Runs the control-plane check directly, so its verdict does not depend on repo.py.
   control-plane-tests:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
         with:
           python-version: "3.13"
       - run: python3 scripts/tests/run.py
+
+  text-policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.13"
+      - run: python3 scripts/policy.py
 
   status:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          fetch-depth: 0 # the diff against the PR base needs history
+          fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
         with:
           python-version: "3.13"
       - name: Write PR body
@@ -58,8 +63,6 @@ jobs:
         run: printf '%s\n' "$PR_BODY" > /tmp/pr-body.md
       - run: python3 scripts/repo.py status $REPO_ARGS
 
-  # Fails a pull request not authored by the agent identity. An unset
-  # AGENT_LOGIN passes with a notice; see docs/host-setup.md.
   identity:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -83,11 +86,9 @@ jobs:
           fi
           echo "identity: $PR_AUTHOR"
 
-  # The one status check to require. Every job above must end in success;
-  # skipped, cancelled, or failed jobs all fail the summary.
   summary:
     if: always()
-    needs: [control-plane-tests, status, identity]
+    needs: [control-plane-tests, text-policy, status, identity]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

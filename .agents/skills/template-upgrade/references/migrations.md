@@ -1,24 +1,19 @@
 # Template migrations
 
-One section per template change that needs action beyond copying files. `repo.py upgrade` lists the sections whose packet merged between the base and the target, in merge order. A template change that adds a `status` error must add a section here; a template test enforces it. The oldest supported base is `51ca588`.
-
 ## scripts-comment-free
 
-PR #55.
-
-- **What fails.** `control-plane` runs `scripts/tests/test_comments.py`, which fails on every comment and docstring in tracked `scripts/**.py`, including the repository's own Python under `scripts/` (for example `scripts/dev/`).
-- **Action.** Remove those comments, or move product Python out of `scripts/`. A comment that carries a real constraint becomes a name, an assertion message, a check or a test first.
+Move product Python outside `scripts/` when it needs a different comment policy. Retain required legal and toolchain directives through the product's own tokenizer-based gate.
 
 ## codebase-rules-gate
 
-PR #56.
-
-- **What fails.** Once any product path is tracked, `status` fails with `gates-undecided` until `checks.json` `gates` decides all seven roles (`build`, `test`, `lint`, `format`, `types`, `boundaries`, `comments`), or with `checks-missing` when there is no `checks.json`. A `comment-exceptions.json`, if present, is checked and fails with `comment-exceptions-invalid`.
-- **Action.** Decide every gate in the upgrade packet: a registered check id, or `{"none": "<reason>"}` only where the role truly does not apply. For `comments` in a repository that already has comments, register a check that fails only on new comments (the `repository-quality` skill), not a `none` gate. See "Decide the gates" and "Comments" in that skill.
+Resolve `checks-missing`, `gates-undecided` and `comment-exceptions-invalid` by choosing meaningful product gates and comment exceptions; do not disguise missing tooling with an unjustified `none`.
 
 ## template-upgrade
 
-This change.
+Resolve `template-drift` by preserving or explicitly carrying adopter changes rather than silently overwriting them.
 
-- **What changes.** `checks.json` may carry `"template": {"commit", "digest", "carried"}`. When it does, `status` fails with `template-drift` if a copy file differs from the pin.
-- **Action.** Record the `pin` value the report prints, at the end of this upgrade.
+## agent-text-audit
+
+New owned files include policy checks, structured contracts and the offline evaluation controller. Merge `checks.json`, `scripts/text-policy.json`, the workflow and the declarative host ruleset; regenerate the target's owned-file manifest before pinning. Delete only the obsolete reference files reported by the upgrade command, not adopter-local files in the same directories.
+
+Budget adopter-specific prose explicitly; do not overwrite local budgets. The policy gate bounds active prose and detects broken adapters and tracked byproducts. history_integrity=status keeps existing lifecycle rules; strict additionally freezes approval-bound bytes and requires an owner decision. Existing historical Markdown reviews remain valid; structured reviews are an optional checked interface, not a new mandatory closure gate. Host settings and independent model evaluation remain owner-operated.
