@@ -1,9 +1,5 @@
-# Review Policy
+# Review
 
-Review correctness, approved intent, security and privacy, and whether the evidence proves the required behavior. Report architectural complexity only when it creates a concrete defect risk or future cost. Do not repeat findings already enforced by a working check.
+Compare the observed behavior with the agreed plan and acceptance criteria. Inspect the verification evidence, including failure paths and the assertions that establish the outcome. Check that any comment exception has a concrete legal or toolchain justification.
 
-An invalid comment exception or an unjustified `none` gate is Important, regardless of diff size. Judge the reason's truth, not its wording. Do not invent findings to fill a quota.
-
-For performance claims, judge workload representativeness and compare baseline and candidate under equivalent conditions, including errors and output consistency. A benchmark number alone does not establish improvement.
-
-Self-review is useful but is not the owner's gate. Prefer a fresh context or different model for independent review. Record accepted risks and disputed findings without pretending a local record proves human identity.
+Review the rollback steps and any persistent effects. Obtain independent review for material security, persistence, concurrency, public-interface or verification changes. The owner decides acceptable residual risk and authorizes merge.

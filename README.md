@@ -1,14 +1,13 @@
-# SDLC Project Template
+# SDLC project template
 
-An agent-neutral repository control plane. Product outcomes, architecture trade-offs and acceptance of residual risk remain owner decisions.
+Agree on the plan with the owner before coding. Edit [intent.md](intent.md) and [spec.md](spec.md) directly as product outcomes and requirements evolve. Record material choices in [DECISIONS.md](DECISIONS.md). Summarize the change, verification and rollback in the pull request.
 
-The control plane uses Python 3 and Git. A source ZIP needs a Git checkout with symlinks and executable modes preserved before its tests can run.
+Run the guardrails locally with the proposed files tracked and BASE set to the comparison commit.
 
 ```sh
-python3 scripts/repo.py --help
-python3 scripts/tests/run.py
-python3 scripts/repo.py lint
-python3 scripts/eval/harness.py --help
+python3 scripts/policy.py
+python3 scripts/comment_ratchet.py --base "$BASE"
+python3 -m unittest discover -s scripts/tests -p 'test_*.py'
 ```
 
-Host decisions: [host setup](docs/host-setup.md). Review judgments: [review policy](REVIEW.md). [Source acknowledgments](docs/attribution.md).
+Adopters maintain their own product checks. See [host setup](docs/host-setup.md), [template upgrades](.agents/skills/template-upgrade/SKILL.md), [review guidance](REVIEW.md) and [attribution](docs/attribution.md).

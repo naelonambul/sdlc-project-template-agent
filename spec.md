@@ -1,7 +1,6 @@
-<!-- sdlc:baseline-unestablished -->
-<!-- Root baseline. A product-init change establishes it: its accepted change-local copy replaces this file whole. Remove the marker line above in that change. -->
-
 # Specification
+
+Edit this document directly when the owner agrees to a change.
 
 ## Summary
 

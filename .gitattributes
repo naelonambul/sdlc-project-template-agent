@@ -1,4 +1,1 @@
-intent.md text eol=lf
-spec.md text eol=lf
-changes/** text eol=lf
-checks.json text eol=lf
+*.md text eol=lf
