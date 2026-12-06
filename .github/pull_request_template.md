@@ -1,11 +1,7 @@
-Change-ID: replace-with-change-id
+## Purpose
 
-## Summary
+## Changes
 
-## Verification and review
+## Verification
 
-## Performance comparison, when applicable
-
-## Material plan deviations
-
-## Risks and owner decisions
+## Rollback

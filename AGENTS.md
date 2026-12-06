@@ -7,3 +7,5 @@ Preserve pre-existing work and shared resources when ownership, current use or d
 Choose the smallest change and native toolchain that meet the approved need. Do not weaken an oracle to make a result pass. Judge whether the tests prove the intended behavior, not merely whether they are green.
 
 Use independent review for material security, persistence, concurrency, public-interface or verification changes. The owner decides product ambiguity, acceptable residual risk and merge authorization; local checks cannot authenticate that decision.
+
+Before implementation, present the intended change, affected files, verification and material risks to the owner. Proceed on agreement. Return to the owner if the scope or an approved decision materially changes.

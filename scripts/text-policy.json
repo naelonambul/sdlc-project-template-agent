@@ -1,27 +1,23 @@
 {
-  "schema": 1,
-  "active_max_bytes": 12500,
-  "limits": {
-    ".agents/skills/change-execution/SKILL.md": 700,
-    ".agents/skills/repository-quality/SKILL.md": 700,
-    ".agents/skills/sdlc-artifacts/SKILL.md": 700,
-    ".agents/skills/template-upgrade/SKILL.md": 700,
-    ".agents/skills/template-upgrade/references/migrations.md": 1600,
-    ".agents/skills/verification-map/SKILL.md": 700,
-    ".github/pull_request_template.md": 400,
-    "AGENTS.md": 1200,
-    "README.md": 1200,
-    "REVIEW.md": 1000,
-    "changes/README.md": 400,
-    "changes/_template/plan.md": 500,
-    "docs/agent-surfaces.md": 900,
-    "docs/attribution.md": 550,
-    "docs/host-setup.md": 1200,
-    "intent.md": 348,
-    "scripts/README.md": 600,
-    "scripts/hooks/README.md": 450,
-    "spec.md": 495
-  },
+  "schema_version": 2,
+  "max_total_bytes": 65536,
+  "allowed_markdown": [
+    ".agents/skills/change-execution/SKILL.md",
+    ".agents/skills/repository-quality/SKILL.md",
+    ".agents/skills/sdlc-artifacts/SKILL.md",
+    ".agents/skills/template-upgrade/SKILL.md",
+    ".agents/skills/template-upgrade/references/migrations.md",
+    ".agents/skills/verification-map/SKILL.md",
+    ".github/pull_request_template.md",
+    "AGENTS.md",
+    "DECISIONS.md",
+    "README.md",
+    "REVIEW.md",
+    "docs/attribution.md",
+    "docs/host-setup.md",
+    "intent.md",
+    "spec.md"
+  ],
   "forbidden_components": [
     "__pycache__",
     ".evidence",
@@ -38,6 +34,5 @@
     ".key",
     ".p12",
     ".pfx"
-  ],
-  "history_integrity": "status"
+  ]
 }

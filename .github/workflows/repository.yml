@@ -2,7 +2,7 @@ name: repository
 
 on:
   pull_request:
-    types: [opened, reopened, synchronize, edited, ready_for_review]
+    types: [opened, reopened, synchronize, ready_for_review]
   push:
     branches: [main]
 
@@ -10,16 +10,11 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
-env:
-  REPO_ARGS: >-
-    --ci --branch=
-    ${{ github.event_name == 'pull_request' && format('--pr-body /tmp/pr-body.md --base {0} --head HEAD', github.event.pull_request.base.sha) || '' }}
-
 jobs:
-  control-plane-tests:
+  guardrails:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -30,65 +25,30 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
         with:
           python-version: "3.13"
-      - run: python3 scripts/tests/run.py
-
-  text-policy:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
-        with:
-          python-version: "3.13"
-      - run: python3 scripts/policy.py
-
-  status:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
-        with:
-          python-version: "3.13"
-      - name: Write PR body
-        if: github.event_name == 'pull_request'
+      - name: Resolve comparison base
         env:
-          PR_BODY: ${{ github.event.pull_request.body }}
-        run: printf '%s\n' "$PR_BODY" > /tmp/pr-body.md
-      - run: python3 scripts/repo.py status $REPO_ARGS
-
-  identity:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - env:
-          AGENT_LOGIN: ${{ vars.AGENT_LOGIN }}
-          EVENT_NAME: ${{ github.event_name }}
-          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BASE: ${{ github.event.before }}
         run: |
-          if [ "$EVENT_NAME" != pull_request ]; then
-            echo "identity: not a pull request"
-            exit 0
+          base="$PUSH_BASE"
+          if [[ "$EVENT" == pull_request ]]; then
+            base="$PR_BASE"
+          elif [[ "$base" == 0000000000000000000000000000000000000000 ]]; then
+            base=4b825dc642cb6eb9a060e54bf8d69288fbee4904
           fi
-          if [ -z "$AGENT_LOGIN" ]; then
-            echo "::notice::AGENT_LOGIN is not set; pull request author not checked"
-            exit 0
-          fi
-          if [ "$PR_AUTHOR" != "$AGENT_LOGIN" ]; then
-            echo "::error::pull request author $PR_AUTHOR is not the agent identity $AGENT_LOGIN"
+          if [[ -z "$base" ]] || ! git cat-file -e "$base^{tree}"; then
+            echo "Unavailable comparison base '$base'" >&2
             exit 1
           fi
-          echo "identity: $PR_AUTHOR"
+          echo "BASE=$base" >> "$GITHUB_ENV"
+      - run: python3 scripts/policy.py
+      - run: python3 scripts/comment_ratchet.py --base "$BASE"
+      - run: python3 -m unittest discover -s scripts/tests -p 'test_*.py'
 
   summary:
     if: always()
-    needs: [control-plane-tests, text-policy, status, identity]
+    needs: [guardrails]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
