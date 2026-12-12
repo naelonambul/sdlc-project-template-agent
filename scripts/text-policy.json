@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "max_total_bytes": 65536,
   "allowed_markdown": [
     ".agents/skills/change-execution/SKILL.md",
@@ -34,5 +34,6 @@
     ".key",
     ".p12",
     ".pfx"
-  ]
+  ],
+  "owned_inventory": ".agents/skills/template-upgrade/references/owned-files.txt"
 }

@@ -1,6 +1,6 @@
 # Specification
 
-Edit this document directly when the owner agrees to a change.
+Record agreed observable requirements directly. Connect acceptance criteria to user-visible outcomes and meaningful verification; distinguish unverified assumptions and open questions.
 
 ## Summary
 

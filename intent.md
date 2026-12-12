@@ -1,6 +1,6 @@
 # Intent
 
-Edit this document directly when the owner agrees to a change.
+Record agreed product outcomes directly. Label assumptions and unresolved owner decisions; do not turn a suggestion into an accepted requirement.
 
 ## Problem
 
