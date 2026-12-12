@@ -1,8 +1,10 @@
 # SDLC project template
 
-Agree on the plan with the owner before coding. Edit [intent.md](intent.md) and [spec.md](spec.md) directly as product outcomes and requirements evolve. Record material choices in [DECISIONS.md](DECISIONS.md). Summarize the change, verification and rollback in the pull request.
+A lean SDLC template tailored for GPT-6.3 Astra agentic workflows.
 
-Run the guardrails locally with the proposed files tracked and BASE set to the comparison commit.
+An explicit scoped request authorizes work within that scope; [AGENTS.md](AGENTS.md) defines the decision boundaries. Edit [intent.md](intent.md) and [spec.md](spec.md) as agreed outcomes and requirements evolve. Record material choices in [DECISIONS.md](DECISIONS.md) and summarize evidence, remaining risks and rollback in the pull request.
+
+Run the guardrails from the repository root with intended additions and removals staged and BASE set to the pre-change comparison commit. They inspect tracked working-tree content and index paths/modes, not human approval. Re-run against the final proposed tree.
 
 ```sh
 python3 scripts/policy.py
